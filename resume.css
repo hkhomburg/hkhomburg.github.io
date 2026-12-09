@@ -1,0 +1,204 @@
+.main {
+    box-sizing: border-box;
+    text-align: center;
+    margin: 0;
+    padding: 2%;
+    color: #202021;
+}
+
+.box1 {
+    background-color: #cbd5dd;
+    border-radius: 50px;
+    padding: 2%;
+    margin: 2.5%;
+}
+
+.box2 {
+    background-color: #efeded;
+    border-radius: 50px;
+    padding: 2%;
+    margin: 2.5%;
+}
+
+#container {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+    row-gap: 10px;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+.dancing-script-font {
+    /** NOTE: copied + pasted from Google Fonts embed. */
+    font-family: "Dancing Script", cursive;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 48px;
+}
+
+.center-text {
+    text-align: center;
+}
+
+.h1 {
+    color: #101010;
+}
+
+.h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 100;
+    font-style: normal;
+    font-size: 28px;
+}
+
+.h3 {
+    font-family: 'Arial', sans-serif;
+    font-style: italic;
+    font-size: 20px;
+}
+
+.p {
+    font-family: 'Arial', sans-serif;
+    font-style: normal;
+    font-size: 16px;
+}
+
+.links {
+    display: block;
+    font-size: 20px;
+}
+
+.small-text-color {
+    color: #333336;
+}
+
+.medium-text-color {
+    color: #202021;
+}
+
+.bullets {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    text-align: left;
+}
+
+.contact {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.inline-text {
+    margin: 0%;
+}
+
+.spacing {
+    line-height: 1.15;
+}
+
+.box1, .box2 {
+    border: 4px solid #333336;
+}
+
+.img {
+    display: block;
+    align-items: center;
+    max-width: 100%;
+    height: auto;
+}
+
+.p, .h1, .h2 {
+    text-transform: capitalize;
+}
+
+/** NOTE: For handling scale/zoom for content across the board */
+@media screen and (max-width: 770px) {
+    #container {
+        width: 95%;
+    }
+
+    .box1, .box2{
+        width: 100%;
+        padding: 10px;
+    }
+
+    .links {
+        display: block;
+        margin: 10px 0;
+    }
+}
+
+/**Focusing links, input, textarea, and button
+for keyboard ACCESSIBILITY. */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible
+.links:focus-visible {
+    outline: 3px solid blue;
+}
+
+/** NOTE1: Dark Mode Styling
+Adding dark mode styling specification so that
+the ENTIRE BACKGROUND changes color upon clicking
+the dark mode button. Each section changes slightly
+from its original color when dark mode is activated.
+#container, box1, box2, h1, h2, h3, p, bullets, and
+different sizes of text are all effected accordingly,
+with text turning white and background-color being
+changed to a dark color.
+*/
+body.dark-mode {
+    background-color: #202021;
+    color: #efeded;
+}
+
+body.dark-mode #container {
+    background-color: #202021;
+}
+
+body.dark-mode .box1 {
+    background-color: #343b43;
+    border-color: #cbd5dd;
+}
+
+body.dark-mode .box2 {
+    background-color: #414141;
+    border-color: #cbd5dd;
+}
+
+body.dark-mode .h1,
+body.dark-mode .h2,
+body.dark-mode .h3,
+body.dark-mode .p,
+body.dark-mode .bullets,
+body.dark-mode .small-text-color,
+body.dark-mode .medium-text-color {
+    color: #efeded;
+}
+
+body.dark-mode a {
+    color: #add8e6;
+}
+
+/** NOTE2: Custom CSS Animation as per requirement
+ * adds a page entrance animation for a page to fade
+ * in when moved to from a different page
+ */
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#container {
+    animation: pageEntrance 1s ease-in-out;
+}
