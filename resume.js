@@ -41,33 +41,28 @@ button.addEventListener("click", function() {
  * in MDN Documentation here:
  * https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
  * 
- * Each part of the contact form (name, email, message,
- * and feedback) is collected by using the '.getElementById()'
+ * The "form feedback" attr is collected by using the '.getElementById()'
  * method. If any aspect of the contact form is invalid (aka,
  * does not fit the 'required' attr on each contact form
- * part), an error message is returned. MDN Documentation
- * explaining the '.checkValidity()' function here:
+ * part), an error message is returned. Otherwise, a message
+ * telling the user has submitted the form successfully appears.
+ * MDN Documentation explaining the '.checkValidity()' function here:
  * https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checkValidity
- * 
- * 
  */
 
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
     contactForm.addEventListener("submit", function(event) {
-    event.preventDefault()
+        event.preventDefault()
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
-    const feedback = document.getElementById("formFeedback");
+        const feedback = document.getElementById("formFeedback");
 
-    if (!contactForm.checkValidity()) {
-        feedback.textContent = "Invalid input(s)";
-    }
-    })
+        if (!contactForm.checkValidity()) {
+            feedback.textContent = "Invalid input(s)";
+        } else {
+            feedback.textContent = "Form submitted successfully!";
+            contactForm.requestFullscreen();
+        }
+    });
 }
-
-
-
